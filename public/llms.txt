@@ -1,0 +1,36 @@
+# Shipzo
+
+> Shipzo (shipzo.tech) is a free deployment platform for web apps, built by a student team at MIT ADT University, Pune. Paste a GitHub repository and Shipzo runs your tests, builds a Docker container and serves the app over HTTPS at your-app.shipzo.tech. Free during the beta: up to 3 projects per account, no credit card, and apps don't sleep.
+
+Supported: static HTML, React/Vite, Next.js, Node.js/Express, Flask, Django, FastAPI, Streamlit, Go, or any Dockerfile. Shipzo does not host databases; use MongoDB Atlas, Neon or Supabase.
+
+- [Home](https://shipzo.tech/): features, plans and FAQ
+- [All guides](https://shipzo.tech/guides)
+
+## Start here
+
+- [How to deploy a website from GitHub for free](https://shipzo.tech/guides/deploy-website-from-github): Turn a GitHub repository into a live HTTPS website in minutes. Public or private repos, branches, sub-folders, auto-deploy on every push, webhooks and rollback.
+- [How to host your college project online for free](https://shipzo.tech/guides/host-college-project-online): Get a free live link for your college project, mini-project or PBL: HTML/CSS/JS sites, Flask, Node and Streamlit apps. Upload to GitHub without commands and deploy with HTTPS.
+- [How to host an HTML, CSS and JavaScript website for free](https://shipzo.tech/guides/host-html-css-website-free): Put an HTML, CSS and JavaScript website or portfolio online free with HTTPS: folder structure, relative paths, clean URLs, ZIP upload and common fixes.
+- [How to deploy a Docker container for free](https://shipzo.tech/guides/deploy-docker-app-free): Deploy any app with a Dockerfile and get a live HTTPS URL: how the port is chosen, resource limits, small multi-stage images and what isn't supported.
+
+## Choosing free hosting
+
+- [Free web app hosting: every way to deploy for free, compared](https://shipzo.tech/guides/free-web-app-hosting): Where can you deploy a web app for free? Static hosts, serverless, containers and student credits compared: what is free, what sleeps and what needs a card.
+- [Free backend hosting that doesn't sleep](https://shipzo.tech/guides/free-backend-hosting): Host a Node.js, Python or Go backend for free without cold starts. Why free APIs fall asleep, how the main Heroku alternatives compare, and how to move a Heroku app.
+- [Free hosting for students: put your project online without a card](https://shipzo.tech/guides/free-hosting-for-students): Free ways for students to host projects with no credit card: websites, Flask, Node, Streamlit and full-stack apps, student cloud credits, free databases and free domains.
+
+## Python apps
+
+- [How to deploy a Flask app for free](https://shipzo.tech/guides/deploy-flask-app-free): Deploy a Python Flask app online for free with a live HTTPS link. Prepare app.py and requirements.txt, push to GitHub, and deploy with automatic tests, Docker and gunicorn.
+- [How to deploy a Django app for free](https://shipzo.tech/guides/deploy-django-app-free): Deploy a Django project online for free with HTTPS: ALLOWED_HOSTS and CSRF settings, static files with WhiteNoise, migrations and a free PostgreSQL database.
+- [How to deploy a FastAPI app for free](https://shipzo.tech/guides/deploy-fastapi-app-free): Deploy a FastAPI backend for free with a live HTTPS URL: main.py and requirements.txt, uvicorn, CORS for your front end, and secrets in environment variables.
+- [How to host a Streamlit app online for free](https://shipzo.tech/guides/host-streamlit-app-free): Put your Streamlit machine-learning app online with a free HTTPS link. Structure the repo, pin requirements, load models correctly, and deploy from GitHub in minutes.
+
+## JavaScript apps
+
+- [How to deploy a React (Vite) app with a free HTTPS link](https://shipzo.tech/guides/deploy-react-vite-app): Deploy a React app built with Vite: build to static files, fix blank pages and 404s on refresh, use VITE_ environment variables, and get a free HTTPS link from GitHub.
+- [How to deploy a Node.js Express app for free](https://shipzo.tech/guides/deploy-node-express-app-free): Deploy a Node.js Express API or website for free: listen on process.env.PORT, set a start script, connect MongoDB Atlas with environment variables, and deploy from GitHub with HTTPS.
+- [How to deploy a Next.js app with server-side rendering](https://shipzo.tech/guides/deploy-nextjs-app-free): Deploy a Next.js app as a real Node server so SSR, API routes and the App Router keep working. Environment variables, memory and build errors explained.
+- [How to deploy a MERN stack app for free](https://shipzo.tech/guides/deploy-mern-stack-app-free): Deploy a full MERN project for free: the Express API and React front end as two projects from one repo, MongoDB Atlas, environment variables, CORS and VITE_API_URL.
+

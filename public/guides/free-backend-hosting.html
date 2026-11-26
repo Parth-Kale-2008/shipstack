@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Free Backend Hosting That Doesn&#x27;t Sleep (Heroku Alternatives)</title>
+<meta name="description" content="Host a Node.js, Python or Go backend for free without cold starts. Why free APIs fall asleep, how the main Heroku alternatives compare, and how to move a Heroku app.">
+<link rel="canonical" href="https://shipzo.tech/guides/free-backend-hosting">
+<meta name="theme-color" content="#0b0d11">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Shipzo">
+<meta property="og:title" content="Free Backend Hosting That Doesn&#x27;t Sleep (Heroku Alternatives)">
+<meta property="og:description" content="Host a Node.js, Python or Go backend for free without cold starts. Why free APIs fall asleep, how the main Heroku alternatives compare, and how to move a Heroku app.">
+<meta property="og:url" content="https://shipzo.tech/guides/free-backend-hosting">
+<meta property="og:image" content="https://shipzo.tech/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/guides/guides.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Free Backend Hosting That Doesn't Sleep (Heroku Alternatives)", "description": "Host a Node.js, Python or Go backend for free without cold starts. Why free APIs fall asleep, how the main Heroku alternatives compare, and how to move a Heroku app.", "url": "https://shipzo.tech/guides/free-backend-hosting", "datePublished": "2026-11-26", "dateModified": "2026-11-26", "image": "https://shipzo.tech/og.png", "inLanguage": "en", "author": {"@type": "Organization", "name": "Shipzo", "url": "https://shipzo.tech"}, "publisher": {"@type": "Organization", "name": "Shipzo", "url": "https://shipzo.tech"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Shipzo", "item": "https://shipzo.tech/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://shipzo.tech/guides"}, {"@type": "ListItem", "position": 3, "name": "Free backend hosting that doesn't sleep", "item": "https://shipzo.tech/guides/free-backend-hosting"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is there still a free Heroku plan?", "acceptedAnswer": {"@type": "Answer", "text": "No. Heroku removed its free dynos, free Postgres and free Redis in November 2022. Its cheapest plans are paid."}}, {"@type": "Question", "name": "Which free backend hosts don't have cold starts?", "acceptedAnswer": {"@type": "Answer", "text": "Hosts that keep your process running instead of stopping it when idle. Shipzo does this on its free beta. On platforms that scale to zero, avoiding cold starts usually needs a paid plan."}}, {"@type": "Question", "name": "Can I host a Discord or Telegram bot?", "acceptedAnswer": {"@type": "Answer", "text": "Shipzo expects every app to answer HTTP requests, because that is how it checks the app is healthy. A bot works if it also serves a small page or a /health route on the port in the PORT variable."}}, {"@type": "Question", "name": "Do I need a credit card?", "acceptedAnswer": {"@type": "Answer", "text": "Not for Shipzo, Render or PythonAnywhere. Fly.io, Google Cloud Run and paid plans elsewhere need one."}}]}</script>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="/"><span class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 20l8-12 8 12h-5v5h-6v-5z" fill="currentColor"/></svg></span>Shipzo</a>
+  <nav aria-label="Site"><a href="/#features">Features</a><a href="/guides" aria-current="page">Guides</a><a href="/#plans">Plans</a><a href="/#faq">FAQ</a></nav>
+  <div class="cta"><a class="btn ghost" href="/login">Log in</a><a class="btn primary" href="/signup">Start free</a></div>
+</div></header>
+<main class="wrap">
+  <div class="crumbs"><a href="/">Shipzo</a> / <a href="/guides">Guides</a> / Backend · Heroku alternatives</div>
+  <div class="layout">
+    <article>
+      <h1>Free backend hosting that doesn&#x27;t sleep</h1>
+      <div class="meta"><span>Backend · Heroku alternatives</span><span>8 min read</span><span>Updated 26 November 2026</span></div>
+      <p class="lede">Heroku's free dynos ended in November 2022, and most free backend hosting since then has one big catch: your API goes to sleep. Here is why that happens, which alternatives avoid it, and how to move an app that used to run on Heroku.</p>
+      <div class="tldr"><b>Quick answer</b><ol><li>Most free backend plans stop your app after a few minutes without traffic, and the next request waits for a cold start.</li><li>Pinging the app to keep it awake uses up free hours and may break the host's terms.</li><li>Moving from Heroku: the Procfile becomes the start command, config vars become environment variables, and Heroku Postgres becomes Neon or Supabase.</li><li>Shipzo keeps APIs running on its free beta, with no card. Deploy from GitHub and get <code>https://your-api.shipzo.tech</code>.</li></ol></div>
+      
+<h2 id="why-sleep">Why free backends go to sleep</h2>
+<p>A static website is a few files on a disk. A backend is a process that sits in memory all day waiting for requests, and memory is what hosting companies pay for. To offer a free plan, most of them stop processes that haven't had a request for a while (often around 15 minutes) and start them again when the next request arrives.</p>
+<p>Starting again isn't instant. The container has to be scheduled, the runtime loaded, and your app has to import its libraries and connect to the database. A small Express API may be back in a few seconds; a Django or machine-learning app with heavy imports can take close to a minute.</p>
+<div class="note"><b>Why it matters more than it sounds:</b> a React front end calling a sleeping API usually gives up after a timeout, so the page shows an error or an empty list. In a viva or interview, that's exactly the moment someone clicks your link for the first time.</div>
+
+<h2 id="compared">Heroku alternatives compared</h2>
+<p>Free tiers change often. This table summarises each platform's published free plan at the time of writing; check its pricing page before you rely on it.</p>
+<div class="tbl"><table><thead><tr><th>Platform</th><th>Free plan</th><th>Sleeps when idle?</th><th>Card needed?</th></tr></thead><tbody>
+<tr><td>Heroku</td><td>None since November 2022</td><td>–</td><td>Yes</td></tr>
+<tr><td>Render</td><td>Free web services</td><td>Yes, after 15 minutes without traffic</td><td>No</td></tr>
+<tr><td>Railway</td><td>Trial credit, then paid usage-based plans</td><td>No</td><td>Not for the trial</td></tr>
+<tr><td>Fly.io</td><td>Trial for new accounts, then pay for usage</td><td>Depends on your auto-stop settings</td><td>Yes</td></tr>
+<tr><td>Google Cloud Run</td><td>A monthly free allowance of requests and CPU time</td><td>Scales to zero by default</td><td>Yes, a billing account</td></tr>
+<tr><td>PythonAnywhere</td><td>One Python web app</td><td>No, but it must be renewed every few months</td><td>No</td></tr>
+<tr><td>Shipzo</td><td>Free beta, up to 3 projects</td><td>No</td><td>No</td></tr>
+</tbody></table></div>
+
+<h2 id="keep-alive">What about pinging the app to keep it awake?</h2>
+<p>A popular trick is an uptime monitor or cron job that requests your app every 10–14 minutes so it never goes idle. It works, but it has costs:</p>
+<ul>
+<li>Free plans usually come with a monthly allowance of running hours. An app that never sleeps uses all of it, so a second app on the same account runs out early in the month.</li>
+<li>Some providers discourage it in their terms and can suspend the service.</li>
+<li>It doesn't help after a deploy or a crash, when the app starts cold anyway.</li>
+</ul>
+<p>If your app has to respond quickly every time, it's simpler to use a host that doesn't put it to sleep.</p>
+
+<h2 id="migrate">Moving an app from Heroku</h2>
+<div class="tbl"><table><thead><tr><th>On Heroku</th><th>On Shipzo</th></tr></thead><tbody>
+<tr><td><code>Procfile</code> (<code>web: gunicorn app:app</code>)</td><td>Detected automatically, or set <b>Start command</b> in Settings</td></tr>
+<tr><td>Config vars</td><td><b>Settings → Environment variables</b>, masked in every log</td></tr>
+<tr><td>Heroku Postgres</td><td>A free PostgreSQL database from Neon or Supabase, connected through <code>DATABASE_URL</code></td></tr>
+<tr><td>Buildpacks, <code>runtime.txt</code></td><td>Detected from <code>requirements.txt</code>, <code>package.json</code> or <code>go.mod</code>, or use your own <code>Dockerfile</code></td></tr>
+<tr><td>Release phase (migrations)</td><td>Run them in the start command, for example <code>python manage.py migrate --noinput &amp;&amp; gunicorn ...</code></td></tr>
+<tr><td><code>yourapp.herokuapp.com</code></td><td><code>yourapp.shipzo.tech</code></td></tr>
+<tr><td>Worker dynos, Heroku Scheduler</td><td>Not supported yet: every app must answer HTTP requests. Run scheduled jobs with a GitHub Actions schedule instead.</td></tr>
+</tbody></table></div>
+<p>Two things to check in your code. The app must listen on <code>0.0.0.0</code> and on the port in the <code>PORT</code> environment variable; Heroku required the same, so most apps already do. And nothing you need to keep should be written to local disk, because each deploy starts from a fresh container.</p>
+
+<h2 id="deploy">Deploy your backend on Shipzo</h2>
+<ol>
+<li>Push the code to GitHub.</li>
+<li><a href="/signup">Create a free account</a>, open <b>New deployment</b> and paste the repository link.</li>
+<li>Add your environment variables, such as the database URL and API keys.</li>
+<li>Choose a plan: Starter (256 MB) for a small API, Standard (512 MB) or Pro (1 GB) for Django, heavy Node apps or ML libraries. All plans are free during the beta.</li>
+<li>Press <b>Deploy</b>. Your tests run first if you have them, then the app goes live at <code>https://your-api.shipzo.tech</code>.</li>
+</ol>
+<p>Stack-specific guides: <a href="/guides/deploy-node-express-app-free">Express</a>, <a href="/guides/deploy-flask-app-free">Flask</a>, <a href="/guides/deploy-django-app-free">Django</a>, <a href="/guides/deploy-fastapi-app-free">FastAPI</a>, <a href="/guides/deploy-docker-app-free">Docker</a>.</p>
+
+<h2 id="fast">Keep a small API fast</h2>
+<ul>
+<li><b>Use a production server:</b> gunicorn or uvicorn for Python, <code>node server.js</code> (not nodemon) for Node.</li>
+<li><b>Load heavy things once:</b> open database connections and load models at start-up, not inside each request.</li>
+<li><b>Watch memory:</b> two gunicorn workers fit comfortably in 512 MB; four workers of a large Django app may not. If the app restarts by itself, it's probably running out of memory.</li>
+<li><b>Add a health route:</b> a cheap <code>/health</code> endpoint that returns <code>{"status": "ok"}</code> makes monitoring and debugging easier.</li>
+</ul>
+
+      <div class="cta-box"><h2>Deploy it in one click</h2><p>Paste your GitHub repo into Shipzo. Tests, Docker build, HTTPS and monitoring are handled for you. Free during the beta, no card needed.</p><a class="btn primary" href="/signup">Create a free account</a></div>
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq"><details><summary>Is there still a free Heroku plan?</summary><p>No. Heroku removed its free dynos, free Postgres and free Redis in November 2022. Its cheapest plans are paid.</p></details><details><summary>Which free backend hosts don&#x27;t have cold starts?</summary><p>Hosts that keep your process running instead of stopping it when idle. Shipzo does this on its free beta. On platforms that scale to zero, avoiding cold starts usually needs a paid plan.</p></details><details><summary>Can I host a Discord or Telegram bot?</summary><p>Shipzo expects every app to answer HTTP requests, because that is how it checks the app is healthy. A bot works if it also serves a small page or a /health route on the port in the PORT variable.</p></details><details><summary>Do I need a credit card?</summary><p>Not for Shipzo, Render or PythonAnywhere. Fly.io, Google Cloud Run and paid plans elsewhere need one.</p></details></div>
+      <div class="related"><h2>Related guides</h2><div class="cards"><a class="card" href="/guides/free-web-app-hosting"><span>Free hosting · Compared</span><b>Free web app hosting: every way to deploy for free, compared</b><p>Where can you deploy a web app for free? Static hosts, serverless, containers and student credits compared: what is free, what…</p></a><a class="card" href="/guides/deploy-node-express-app-free"><span>JavaScript · Node.js · Express</span><b>How to deploy a Node.js Express app for free</b><p>Deploy a Node.js Express API or website for free: listen on process.env.PORT, set a start script, connect MongoDB Atlas with…</p></a><a class="card" href="/guides/deploy-fastapi-app-free"><span>Python · FastAPI</span><b>How to deploy a FastAPI app for free</b><p>Deploy a FastAPI backend for free with a live HTTPS URL: main.py and requirements.txt, uvicorn, CORS for your front end, and…</p></a></div></div>
+    </article>
+    <aside class="toc" aria-label="On this page"><b>On this page</b><a href="#why-sleep">Why free backends go to sleep</a><a href="#compared">Heroku alternatives compared</a><a href="#keep-alive">What about pinging the app to keep it awake?</a><a href="#migrate">Moving an app from Heroku</a><a href="#deploy">Deploy your backend on Shipzo</a><a href="#fast">Keep a small API fast</a><a href="#faq">FAQ</a></aside>
+  </div>
+</main>
+<footer><div class="wrap"><span>© 2026 Shipzo · ShipStack deployment platform</span><span><a href="/guides">Guides</a><a href="/legal">Terms &amp; Privacy</a><a href="/signup">Start free</a></span></div></footer>
+</body>
+</html>

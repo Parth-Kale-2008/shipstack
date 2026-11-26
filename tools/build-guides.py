@@ -7,7 +7,7 @@ OUT = os.path.join(ROOT, 'public', 'guides')
 SITE = 'https://shipzo.tech'
 UPDATED = '2026-10-25'          # first batch of guides
 UPDATED_HUMAN = '25 October 2026'
-SITE_UPDATED = '2026-11-21'     # last change to the site as a whole (home, hub, sitemap)
+SITE_UPDATED = '2026-11-26'     # last change to the site as a whole (home, hub, sitemap)
 
 import datetime
 def human(d):
@@ -307,7 +307,7 @@ body=r'''
 <tr><td>Machine learning with Streamlit</td><td><code>streamlit</code> in requirements</td><td><a href="/guides/host-streamlit-app-free">Streamlit guide</a></td></tr>
 <tr><td>Node.js / Express</td><td><code>package.json</code></td><td><a href="/guides/deploy-node-express-app-free">Express guide</a></td></tr>
 <tr><td>React / Vite</td><td><code>package.json</code> with a build script</td><td><a href="/guides/deploy-react-vite-app">React guide</a></td></tr>
-<tr><td>PHP</td><td><code>index.php</code></td><td>Works the same way; use a hosted database for MySQL</td></tr>
+<tr><td>PHP</td><td>A <code>Dockerfile</code> (for example based on <code>php:8.3-apache</code>)</td><td><a href="/guides/deploy-docker-app-free">Docker guide</a>; use a hosted database for MySQL</td></tr>
 </tbody></table></div>
 
 <h2 id="prepare">Step 1: Get your files ready (HTML/CSS/JS projects)</h2>
@@ -1003,6 +1003,231 @@ faq=[('Can I deploy the whole MERN app as one project?', 'Yes, if Express serves
      ('Is hosting free?', 'Yes, during the beta, with up to 3 projects per account and no card.')],
 related=['deploy-node-express-app-free', 'deploy-react-vite-app', 'deploy-nextjs-app-free'],
 ),
+# ------------------------------------------------------------------ FREE HOSTING COMPARED (pillar page)
+dict(
+slug='free-web-app-hosting',
+published='2026-11-26',
+title='Free Web App Hosting in 2026: Every Option Compared',
+h1='Free web app hosting: every way to deploy for free, compared',
+description='Where can you deploy a web app for free? Static hosts, serverless, containers and student credits compared: what is free, what sleeps and what needs a card.',
+tag='Free hosting · Compared', read='9 min read',
+lede='Almost every hosting company says "free", and almost none of them mean the same thing by it. Some only serve static files, some put your app to sleep when nobody visits, some give you credit that runs out, and some want a credit card first. This guide sorts the options by what your project actually needs, so you pick the right one the first time.',
+tldr=['Plain HTML, CSS and JavaScript, or a React/Vite build: any static host is free and fast (GitHub Pages, Cloudflare Pages, Netlify or Shipzo).', 'A backend (Flask, Django, FastAPI, Express): most free plans either sleep after a few minutes without traffic or need a card. Check both before you choose.', 'Student credits such as Azure for Students are free for a while, then run out.', 'Shipzo deploys any of these from GitHub with no card, and apps don\'t sleep. It is a free beta with up to 3 projects per account.'],
+body=r'''
+<h2 id="catches">The four catches in "free hosting"</h2>
+<p>Before comparing providers, know what to look for. Every free plan saves the host money in at least one of these ways:</p>
+<div class="tbl"><table><thead><tr><th>Catch</th><th>What it means for you</th></tr></thead><tbody>
+<tr><td><b>Static only</b></td><td>The host serves files but can't run server code. Fine for a portfolio, no use for a Flask or Express app.</td></tr>
+<tr><td><b>Sleeping (cold starts)</b></td><td>Your app is stopped after a few minutes without visitors. The next visitor waits while it starts again, and a front end calling it often shows an error instead.</td></tr>
+<tr><td><b>Credit that runs out</b></td><td>You get a fixed amount of credit or a trial period. When it is used up, the app stops or you start paying.</td></tr>
+<tr><td><b>Card required</b></td><td>Free on paper, but you must add a card that works for international payments. Many students don't have one, and a forgotten server can turn into a bill.</td></tr>
+</tbody></table></div>
+
+<h2 id="by-project">Which kind of host does your project need?</h2>
+<div class="tbl"><table><thead><tr><th>Your project</th><th>What it needs</th><th>Free options that fit</th></tr></thead><tbody>
+<tr><td>HTML, CSS, JavaScript site or portfolio</td><td>Static hosting</td><td>GitHub Pages, Cloudflare Pages, Netlify, Shipzo</td></tr>
+<tr><td>React, Vue or Vite app with no backend</td><td>Static hosting with a build step</td><td>Cloudflare Pages, Netlify, Vercel, Shipzo</td></tr>
+<tr><td>Next.js with server-side rendering</td><td>A Node.js server or serverless functions</td><td>Vercel, Shipzo</td></tr>
+<tr><td>Flask, Django, FastAPI or Express API</td><td>A server that keeps running</td><td>Render (sleeps), PythonAnywhere (Python only), Google Cloud Run (card), Shipzo</td></tr>
+<tr><td>Streamlit or Gradio ML demo</td><td>A Python server with WebSockets</td><td>Hugging Face Spaces, Streamlit Community Cloud, Shipzo</td></tr>
+<tr><td>Anything with a Dockerfile</td><td>A container host</td><td>Google Cloud Run (card), Fly.io (card), Shipzo</td></tr>
+<tr><td>A database</td><td>A hosted database</td><td>MongoDB Atlas, Neon, Supabase (all have free tiers)</td></tr>
+</tbody></table></div>
+
+<h2 id="compared">Free hosting providers compared</h2>
+<p>Free tiers change often. This table summarises each provider's published free plan at the time of writing; check the provider's pricing page before you rely on it.</p>
+<div class="tbl"><table><thead><tr><th>Provider</th><th>Runs server code?</th><th>The catch on the free plan</th><th>Good for</th></tr></thead><tbody>
+<tr><td>GitHub Pages</td><td>No</td><td>Static files only</td><td>Portfolios, documentation, plain HTML</td></tr>
+<tr><td>Cloudflare Pages</td><td>Static, plus Workers functions</td><td>Server code must be written for Workers, not as a normal Node or Python server</td><td>Static sites, light APIs</td></tr>
+<tr><td>Netlify</td><td>Static, plus serverless functions</td><td>No long-running server; usage limits on the free plan</td><td>React and Vite front ends</td></tr>
+<tr><td>Vercel (Hobby)</td><td>Serverless functions</td><td>Personal, non-commercial use only; no long-running or WebSocket server</td><td>Next.js and front ends</td></tr>
+<tr><td>Render</td><td>Yes</td><td>Free web services spin down after 15 minutes without traffic; free PostgreSQL databases expire after 30 days</td><td>Backends where a slow first request is acceptable</td></tr>
+<tr><td>Railway</td><td>Yes</td><td>Trial credit; ongoing use is on paid, usage-based plans</td><td>Trying it out</td></tr>
+<tr><td>Fly.io</td><td>Yes</td><td>New accounts need a card and pay for usage</td><td>Docker apps, if you have a card</td></tr>
+<tr><td>Google Cloud Run</td><td>Yes (containers)</td><td>Needs a billing account with a card; scales to zero, so the first request after a quiet period is slow</td><td>Containers, if you have a card</td></tr>
+<tr><td>PythonAnywhere</td><td>Python only</td><td>One web app, limited outbound internet access, and it must be renewed every few months</td><td>Small Flask or Django apps</td></tr>
+<tr><td>Hugging Face Spaces</td><td>Yes (Gradio, Streamlit, Docker)</td><td>Free CPU Spaces sleep after a period without visitors</td><td>Machine-learning demos</td></tr>
+<tr><td>Shipzo</td><td>Yes (any common stack, or a Dockerfile)</td><td>Free beta run by a student team; up to 3 projects per account; no database hosting</td><td>Student projects, portfolios, demos and small APIs</td></tr>
+</tbody></table></div>
+
+<h2 id="static">If your site is static</h2>
+<p>A site is static when the browser does all the work: HTML, CSS, JavaScript, images, and the output of <code>npm run build</code> for React, Vue or Vite. Static files are cheap to serve, so static hosting is genuinely free nearly everywhere and never sleeps. Choose by convenience: GitHub Pages if the code is already on GitHub, Cloudflare Pages or Netlify if you want a preview link for every branch.</p>
+<p>The moment your project has a login, a form that saves data, or an API key that must stay secret, it is no longer static. It needs a backend, and that is where free plans differ. Guides: <a href="/guides/host-html-css-website-free">host an HTML/CSS site</a>, <a href="/guides/deploy-react-vite-app">deploy a React (Vite) app</a>.</p>
+
+<h2 id="backend">If your project has a backend</h2>
+<p>A backend is a program that keeps running and answers requests: Flask, Django, FastAPI, Express, Spring Boot or Go. Keeping a program in memory all day costs the host money, so free backend plans usually come with a catch:</p>
+<ul>
+<li><b>Sleeping</b> is the most common. It's fine for a hobby API you call now and then, but bad for a project you'll show live, because the first click after a quiet period hangs. More in <a href="/guides/free-backend-hosting">free backend hosting that doesn't sleep</a>.</li>
+<li><b>Serverless functions</b> (Vercel, Netlify, Cloudflare Workers) run your code per request. An existing Express or Flask app usually has to be restructured before it runs there.</li>
+<li><b>Container platforms</b> (Google Cloud Run, Fly.io) run your app unchanged, but they want a card.</li>
+</ul>
+
+<h2 id="credits">Free credits for students</h2>
+<ul>
+<li><b>Azure for Students</b> gives US$100 of credit for 12 months with a college email and no card, renewable each year while you are a student. You get raw cloud resources such as virtual machines, so you manage updates, security, HTTPS and restarts yourself.</li>
+<li><b>GitHub Student Developer Pack</b> bundles offers from many companies, often including cloud credit and a free domain name for a year. The offers change, so check the current list.</li>
+</ul>
+<p>Credits are a good way to learn how servers work. For simply getting a project online, a platform that deploys from GitHub is far less work. More in <a href="/guides/free-hosting-for-students">free hosting for students</a>.</p>
+
+<h2 id="shipzo">Where Shipzo fits</h2>
+<p>Shipzo is a deployment platform that started as a project-based learning project by computer science students at MIT ADT University, Pune. You paste a GitHub link; it detects the stack, runs your tests, builds a Docker container and serves the app at <code>https://your-app.shipzo.tech</code> with HTTPS.</p>
+<ul>
+<li><b>Any common stack:</b> static sites, React and Vite, Next.js, Express, Flask, Django, FastAPI, Streamlit, Go, or your own Dockerfile.</li>
+<li><b>No sleeping:</b> apps keep running, so the first visitor doesn't wait for a cold start.</li>
+<li><b>No card:</b> free during the beta, with up to 3 projects per account.</li>
+<li><b>Limits to know:</b> it is a beta run by students, it doesn't host databases (use MongoDB Atlas, Neon or Supabase), and it isn't meant for business-critical production.</li>
+</ul>
+
+<h2 id="choose">How to choose in 30 seconds</h2>
+<ol>
+<li>No server code? Use any static host.</li>
+<li>Server code that you'll show live in a viva, interview or demo? Pick a host where apps don't sleep.</li>
+<li>Have an international card and want to learn cloud infrastructure? Try Google Cloud Run, Fly.io or student credits.</li>
+<li>Need a database? Add a free MongoDB Atlas, Neon or Supabase database, whichever host you choose.</li>
+</ol>
+''',
+faq=[('What is the best free hosting for a full-stack app?', 'Use a host that runs your stack unchanged and add a free hosted database such as MongoDB Atlas, Neon or Supabase. On Shipzo you can deploy the API and the front end as two projects, with no card and no sleeping.'),
+     ('Can I deploy a backend for free without a credit card?', 'Yes. Render, PythonAnywhere and Shipzo don\'t ask for a card. Render\'s free services sleep when idle and PythonAnywhere only runs Python; Shipzo runs any common stack and keeps apps running during the beta.'),
+     ('Why does my free app take so long to load the first time?', 'The host stopped it after a period without visitors to save resources, so the first request has to start it again. This is called a cold start. Use a host that keeps apps running, or a paid plan.'),
+     ('Is free hosting good enough for production?', 'For portfolios, college projects, demos and early prototypes, yes. For a business that loses money when the site is down, pay for a plan with an uptime guarantee and support.')],
+related=['free-backend-hosting', 'free-hosting-for-students', 'deploy-website-from-github'],
+),
+# ------------------------------------------------------------------ FREE BACKEND HOSTING / HEROKU ALTERNATIVES
+dict(
+slug='free-backend-hosting',
+published='2026-11-26',
+title='Free Backend Hosting That Doesn\'t Sleep (Heroku Alternatives)',
+h1='Free backend hosting that doesn\'t sleep',
+description='Host a Node.js, Python or Go backend for free without cold starts. Why free APIs fall asleep, how the main Heroku alternatives compare, and how to move a Heroku app.',
+tag='Backend · Heroku alternatives', read='8 min read',
+lede='Heroku\'s free dynos ended in November 2022, and most free backend hosting since then has one big catch: your API goes to sleep. Here is why that happens, which alternatives avoid it, and how to move an app that used to run on Heroku.',
+tldr=['Most free backend plans stop your app after a few minutes without traffic, and the next request waits for a cold start.', 'Pinging the app to keep it awake uses up free hours and may break the host\'s terms.', 'Moving from Heroku: the Procfile becomes the start command, config vars become environment variables, and Heroku Postgres becomes Neon or Supabase.', 'Shipzo keeps APIs running on its free beta, with no card. Deploy from GitHub and get <code>https://your-api.shipzo.tech</code>.'],
+body=r'''
+<h2 id="why-sleep">Why free backends go to sleep</h2>
+<p>A static website is a few files on a disk. A backend is a process that sits in memory all day waiting for requests, and memory is what hosting companies pay for. To offer a free plan, most of them stop processes that haven't had a request for a while (often around 15 minutes) and start them again when the next request arrives.</p>
+<p>Starting again isn't instant. The container has to be scheduled, the runtime loaded, and your app has to import its libraries and connect to the database. A small Express API may be back in a few seconds; a Django or machine-learning app with heavy imports can take close to a minute.</p>
+<div class="note"><b>Why it matters more than it sounds:</b> a React front end calling a sleeping API usually gives up after a timeout, so the page shows an error or an empty list. In a viva or interview, that's exactly the moment someone clicks your link for the first time.</div>
+
+<h2 id="compared">Heroku alternatives compared</h2>
+<p>Free tiers change often. This table summarises each platform's published free plan at the time of writing; check its pricing page before you rely on it.</p>
+<div class="tbl"><table><thead><tr><th>Platform</th><th>Free plan</th><th>Sleeps when idle?</th><th>Card needed?</th></tr></thead><tbody>
+<tr><td>Heroku</td><td>None since November 2022</td><td>–</td><td>Yes</td></tr>
+<tr><td>Render</td><td>Free web services</td><td>Yes, after 15 minutes without traffic</td><td>No</td></tr>
+<tr><td>Railway</td><td>Trial credit, then paid usage-based plans</td><td>No</td><td>Not for the trial</td></tr>
+<tr><td>Fly.io</td><td>Trial for new accounts, then pay for usage</td><td>Depends on your auto-stop settings</td><td>Yes</td></tr>
+<tr><td>Google Cloud Run</td><td>A monthly free allowance of requests and CPU time</td><td>Scales to zero by default</td><td>Yes, a billing account</td></tr>
+<tr><td>PythonAnywhere</td><td>One Python web app</td><td>No, but it must be renewed every few months</td><td>No</td></tr>
+<tr><td>Shipzo</td><td>Free beta, up to 3 projects</td><td>No</td><td>No</td></tr>
+</tbody></table></div>
+
+<h2 id="keep-alive">What about pinging the app to keep it awake?</h2>
+<p>A popular trick is an uptime monitor or cron job that requests your app every 10–14 minutes so it never goes idle. It works, but it has costs:</p>
+<ul>
+<li>Free plans usually come with a monthly allowance of running hours. An app that never sleeps uses all of it, so a second app on the same account runs out early in the month.</li>
+<li>Some providers discourage it in their terms and can suspend the service.</li>
+<li>It doesn't help after a deploy or a crash, when the app starts cold anyway.</li>
+</ul>
+<p>If your app has to respond quickly every time, it's simpler to use a host that doesn't put it to sleep.</p>
+
+<h2 id="migrate">Moving an app from Heroku</h2>
+<div class="tbl"><table><thead><tr><th>On Heroku</th><th>On Shipzo</th></tr></thead><tbody>
+<tr><td><code>Procfile</code> (<code>web: gunicorn app:app</code>)</td><td>Detected automatically, or set <b>Start command</b> in Settings</td></tr>
+<tr><td>Config vars</td><td><b>Settings → Environment variables</b>, masked in every log</td></tr>
+<tr><td>Heroku Postgres</td><td>A free PostgreSQL database from Neon or Supabase, connected through <code>DATABASE_URL</code></td></tr>
+<tr><td>Buildpacks, <code>runtime.txt</code></td><td>Detected from <code>requirements.txt</code>, <code>package.json</code> or <code>go.mod</code>, or use your own <code>Dockerfile</code></td></tr>
+<tr><td>Release phase (migrations)</td><td>Run them in the start command, for example <code>python manage.py migrate --noinput &amp;&amp; gunicorn ...</code></td></tr>
+<tr><td><code>yourapp.herokuapp.com</code></td><td><code>yourapp.shipzo.tech</code></td></tr>
+<tr><td>Worker dynos, Heroku Scheduler</td><td>Not supported yet: every app must answer HTTP requests. Run scheduled jobs with a GitHub Actions schedule instead.</td></tr>
+</tbody></table></div>
+<p>Two things to check in your code. The app must listen on <code>0.0.0.0</code> and on the port in the <code>PORT</code> environment variable; Heroku required the same, so most apps already do. And nothing you need to keep should be written to local disk, because each deploy starts from a fresh container.</p>
+
+<h2 id="deploy">Deploy your backend on Shipzo</h2>
+<ol>
+<li>Push the code to GitHub.</li>
+<li><a href="/signup">Create a free account</a>, open <b>New deployment</b> and paste the repository link.</li>
+<li>Add your environment variables, such as the database URL and API keys.</li>
+<li>Choose a plan: Starter (256 MB) for a small API, Standard (512 MB) or Pro (1 GB) for Django, heavy Node apps or ML libraries. All plans are free during the beta.</li>
+<li>Press <b>Deploy</b>. Your tests run first if you have them, then the app goes live at <code>https://your-api.shipzo.tech</code>.</li>
+</ol>
+<p>Stack-specific guides: <a href="/guides/deploy-node-express-app-free">Express</a>, <a href="/guides/deploy-flask-app-free">Flask</a>, <a href="/guides/deploy-django-app-free">Django</a>, <a href="/guides/deploy-fastapi-app-free">FastAPI</a>, <a href="/guides/deploy-docker-app-free">Docker</a>.</p>
+
+<h2 id="fast">Keep a small API fast</h2>
+<ul>
+<li><b>Use a production server:</b> gunicorn or uvicorn for Python, <code>node server.js</code> (not nodemon) for Node.</li>
+<li><b>Load heavy things once:</b> open database connections and load models at start-up, not inside each request.</li>
+<li><b>Watch memory:</b> two gunicorn workers fit comfortably in 512 MB; four workers of a large Django app may not. If the app restarts by itself, it's probably running out of memory.</li>
+<li><b>Add a health route:</b> a cheap <code>/health</code> endpoint that returns <code>{"status": "ok"}</code> makes monitoring and debugging easier.</li>
+</ul>
+''',
+faq=[('Is there still a free Heroku plan?', 'No. Heroku removed its free dynos, free Postgres and free Redis in November 2022. Its cheapest plans are paid.'),
+     ('Which free backend hosts don\'t have cold starts?', 'Hosts that keep your process running instead of stopping it when idle. Shipzo does this on its free beta. On platforms that scale to zero, avoiding cold starts usually needs a paid plan.'),
+     ('Can I host a Discord or Telegram bot?', 'Shipzo expects every app to answer HTTP requests, because that is how it checks the app is healthy. A bot works if it also serves a small page or a /health route on the port in the PORT variable.'),
+     ('Do I need a credit card?', 'Not for Shipzo, Render or PythonAnywhere. Fly.io, Google Cloud Run and paid plans elsewhere need one.')],
+related=['free-web-app-hosting', 'deploy-node-express-app-free', 'deploy-fastapi-app-free'],
+),
+# ------------------------------------------------------------------ FREE HOSTING FOR STUDENTS
+dict(
+slug='free-hosting-for-students',
+published='2026-11-26',
+title='Free Hosting for Students (2026): No Credit Card Needed',
+h1='Free hosting for students: put your project online without a card',
+description='Free ways for students to host projects with no credit card: websites, Flask, Node, Streamlit and full-stack apps, student cloud credits, free databases and free domains.',
+tag='Students · No card', read='7 min read',
+lede='Most hosting guides assume you have a credit card that works for international payments. Most students don\'t. This guide lists what you can use for free with a college email and a GitHub account, and what to pick for each kind of project.',
+tldr=['Static website or React app: GitHub Pages, Cloudflare Pages or Netlify, all free with no card.', 'Flask, Django, Node or Streamlit: pick a host where the app doesn\'t sleep, because examiners open the link once and won\'t wait.', 'Free databases: MongoDB Atlas, Neon or Supabase.', 'Student offers: Azure for Students (US$100 credit, no card) and the GitHub Student Developer Pack.'],
+body=r'''
+<h2 id="quick-picks">Quick picks by project</h2>
+<div class="tbl"><table><thead><tr><th>Your project</th><th>Free, no card</th><th>Guide</th></tr></thead><tbody>
+<tr><td>Portfolio or HTML/CSS/JS site</td><td>GitHub Pages, Shipzo</td><td><a href="/guides/host-html-css-website-free">HTML site</a></td></tr>
+<tr><td>React or Vite front end</td><td>Netlify, Cloudflare Pages, Shipzo</td><td><a href="/guides/deploy-react-vite-app">React (Vite)</a></td></tr>
+<tr><td>Flask, Django or FastAPI</td><td>Shipzo, PythonAnywhere, Render (sleeps)</td><td><a href="/guides/deploy-flask-app-free">Flask</a>, <a href="/guides/deploy-django-app-free">Django</a></td></tr>
+<tr><td>Node.js, Express or MERN</td><td>Shipzo, Render (sleeps)</td><td><a href="/guides/deploy-node-express-app-free">Express</a>, <a href="/guides/deploy-mern-stack-app-free">MERN</a></td></tr>
+<tr><td>Streamlit ML project</td><td>Shipzo, Hugging Face Spaces, Streamlit Community Cloud</td><td><a href="/guides/host-streamlit-app-free">Streamlit</a></td></tr>
+<tr><td>Spring Boot, PHP or anything else</td><td>Shipzo, with a Dockerfile</td><td><a href="/guides/deploy-docker-app-free">Docker</a></td></tr>
+</tbody></table></div>
+
+<h2 id="card">Why "no card" matters</h2>
+<p>Several big platforms are free on paper but ask for a credit card first: Google Cloud, AWS, Fly.io and paid plans almost everywhere. Many students in India only have a debit card or UPI, which often isn't accepted. And with a card on file, a mistake such as a forgotten server or a traffic spike can become a real bill. Every option on this page works without one.</p>
+
+<h2 id="viva">What examiners and recruiters check</h2>
+<ul>
+<li><b>The link opens on the first try.</b> If the app sleeps, the first click hangs. Open your link on mobile data a few minutes before the viva.</li>
+<li><b>HTTPS.</b> Browsers flag plain <code>http://</code> sites as "Not secure".</li>
+<li><b>It still works later.</b> A link in your report or résumé should keep working after the semester, so avoid trials and credits that run out.</li>
+<li><b>The code is on GitHub.</b> A live link next to a clean repository shows you built it and shipped it.</li>
+</ul>
+
+<h2 id="student-offers">Student offers worth claiming</h2>
+<ul>
+<li><b>Azure for Students:</b> US$100 of Azure credit for 12 months, renewable each year while you're a student, with no card. You get raw cloud resources such as virtual machines, so you set up the server, HTTPS and updates yourself. Good for learning DevOps.</li>
+<li><b>GitHub Student Developer Pack:</b> verify with your college email or ID card. It bundles offers from many companies, usually including cloud credit and a free domain name for a year. Offers change, so check what's in it now.</li>
+<li><b>GitHub Pages:</b> free for everyone, not just students, for static sites.</li>
+</ul>
+<div class="note"><b>Credits run out.</b> When a credit expires, anything running on it stops. For something you'll show for years, such as a portfolio, use a host that is free without a time limit.</div>
+
+<h2 id="databases">Free databases</h2>
+<div class="tbl"><table><thead><tr><th>Database</th><th>Free option</th><th>Notes</th></tr></thead><tbody>
+<tr><td>MongoDB</td><td>MongoDB Atlas (M0)</td><td>512 MB of storage, plenty for student projects</td></tr>
+<tr><td>PostgreSQL</td><td>Neon or Supabase</td><td>Supabase also gives you sign-in and file storage</td></tr>
+<tr><td>MySQL</td><td>Aiven (free plan)</td><td>For a new project, PostgreSQL on Neon or Supabase is usually easier</td></tr>
+</tbody></table></div>
+<p>Whichever you use, keep the connection string in an environment variable, never in the code you push to GitHub.</p>
+
+<h2 id="shipzo">Deploy on Shipzo</h2>
+<p>Shipzo started as a project-based learning project by computer science students at MIT ADT University, Pune. It's free during the beta, with up to 3 projects per account and no card.</p>
+<ol>
+<li>Push your project to GitHub, or keep it as a ZIP file.</li>
+<li><a href="/signup">Sign up</a> and choose "College or school project".</li>
+<li>Paste the repository link (or upload the ZIP) and press <b>Deploy</b>. Your project goes live at <code>https://your-project.shipzo.tech</code> and stays running.</li>
+</ol>
+<p>Step by step: <a href="/guides/host-college-project-online">host your college project online</a>.</p>
+''',
+faq=[('Is there free hosting for students without a credit card?', 'Yes. GitHub Pages, Netlify and Cloudflare Pages host static sites for free with no card. For apps with a backend, Shipzo, Render and PythonAnywhere don\'t ask for one, and Azure for Students gives credit with just a college email.'),
+     ('What is the best free hosting for a final-year project?', 'One where the link opens instantly and keeps working after the semester. Avoid plans that sleep and credits that expire, and put the database on a free hosted service.'),
+     ('Can I get a free domain as a student?', 'The GitHub Student Developer Pack usually includes a free domain for one year. Otherwise a free subdomain such as your-project.shipzo.tech works well in reports and résumés.'),
+     ('Can my whole team work on one project?', 'Yes. Keep the code in one GitHub repository that everyone pushes to. On Shipzo, every push redeploys the project automatically.')],
+related=['host-college-project-online', 'free-web-app-hosting', 'host-streamlit-app-free'],
+),
 ]
 
 BY_SLUG = {g['slug']: g for g in GUIDES}
@@ -1096,6 +1321,8 @@ def card(g):
 GROUPS = [
     ('Start here', 'The basics that apply to every project: getting code from GitHub (or a ZIP) to a live HTTPS address.',
      ['deploy-website-from-github', 'host-college-project-online', 'host-html-css-website-free', 'deploy-docker-app-free']),
+    ('Choosing free hosting', 'What "free" really means at each host: which plans sleep, which need a card, and which fit a student project, an API or a static site.',
+     ['free-web-app-hosting', 'free-backend-hosting', 'free-hosting-for-students']),
     ('Python apps', 'Flask, Django, FastAPI and Streamlit, including gunicorn and uvicorn, static files, databases and machine-learning models.',
      ['deploy-flask-app-free', 'deploy-django-app-free', 'deploy-fastapi-app-free', 'host-streamlit-app-free']),
     ('JavaScript apps', 'React and Vite front ends, Node.js and Express APIs, Next.js with server-side rendering, and full MERN projects.',
@@ -1137,4 +1364,16 @@ if __name__ == '__main__':
         f'  <url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod><changefreq>{c}</changefreq><priority>{p}</priority></url>\n' for u, p, c, d in urls) + '</urlset>\n'
     with open(os.path.join(ROOT, 'public', 'sitemap.xml'), 'w', encoding='utf-8', newline='\n') as f:
         f.write(sm)
-    print(f'built {len(GUIDES)} guides + index + sitemap ({len(urls)} URLs)')
+    # llms.txt: a plain-text map of the site for AI search tools (https://llmstxt.org)
+    groups = [(n, [BY_SLUG[s] for s in slugs if s in BY_SLUG]) for n, _, slugs in GROUPS]
+    llms = ('# Shipzo\n\n'
+            '> Shipzo (shipzo.tech) is a free deployment platform for web apps, built by a student team at MIT ADT University, Pune. '
+            'Paste a GitHub repository and Shipzo runs your tests, builds a Docker container and serves the app over HTTPS at your-app.shipzo.tech. '
+            'Free during the beta: up to 3 projects per account, no credit card, and apps don\'t sleep.\n\n'
+            'Supported: static HTML, React/Vite, Next.js, Node.js/Express, Flask, Django, FastAPI, Streamlit, Go, or any Dockerfile. '
+            'Shipzo does not host databases; use MongoDB Atlas, Neon or Supabase.\n\n'
+            f'- [Home]({SITE}/): features, plans and FAQ\n- [All guides]({SITE}/guides)\n\n' +
+            ''.join(f'## {n}\n\n' + ''.join(f"- [{g['h1']}]({SITE}/guides/{g['slug']}): {g['description']}\n" for g in gs) + '\n' for n, gs in groups))
+    with open(os.path.join(ROOT, 'public', 'llms.txt'), 'w', encoding='utf-8', newline='\n') as f:
+        f.write(llms)
+    print(f'built {len(GUIDES)} guides + index + sitemap ({len(urls)} URLs) + llms.txt')
